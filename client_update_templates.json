@@ -1,0 +1,124 @@
+{
+    "brief": [
+        {
+            "id": "brief_1",
+            "greeting": "Hi {client_name},",
+            "body": "Quick update on fielding — we're currently sitting at {overall_filled} of {overall_target} completes ({overall_pct}%).\n\nHere's where things stand with the open quotas:\n{open_quotas_list}\n\nWe're making solid progress and will keep you posted as we get closer to close-out. Let me know if you have any questions!",
+            "sign_off": "Thanks,\n{sender_name}"
+        },
+        {
+            "id": "brief_2",
+            "greeting": "Hey {client_name},",
+            "body": "Just wanted to drop you a quick note on our progress. We're at {overall_filled}/{overall_target} ({overall_pct}%) overall.\n\nOpen quotas breakdown:\n{open_quotas_list}\n\nEverything is moving along nicely. Let me know if you have any questions!",
+            "sign_off": "Best,\n{sender_name}"
+        },
+        {
+            "id": "brief_3",
+            "greeting": "Hi {client_name},",
+            "body": "Checking in with a status update on fielding. We've collected {overall_filled} out of our {overall_target} target so far ({overall_pct}%).\n\nHere's the current snapshot:\n{open_quotas_list}\n\nWe'll circle back with another update soon. Reach out anytime if you need anything in the meantime!",
+            "sign_off": "Best,\n{sender_name}"
+        },
+        {
+            "id": "brief_4",
+            "greeting": "Hey {client_name},",
+            "body": "Hope you're doing well! Wanted to share a quick progress check on fieldwork.\n\nWe're currently at {overall_pct}% overall ({overall_filled}/{overall_target}). Here's how the individual quotas are looking:\n{open_quotas_list}\n\nNo major flags — things are tracking well. I'll send another update soon.",
+            "sign_off": "Cheers,\n{sender_name}"
+        },
+        {
+            "id": "brief_5",
+            "greeting": "Hi {client_name},",
+            "body": "Sharing a quick fielding update. We've hit {overall_filled} completes against our {overall_target} target ({overall_pct}%).\n\nCurrent open quotas:\n{open_quotas_list}\n\nAll looking good from our end. Let me know if you'd like more detail on any of these!",
+            "sign_off": "Best,\n{sender_name}"
+        }
+    ],
+    "launch": [
+        {
+            "id": "launch_1",
+            "greeting": "Hi {client_name},",
+            "body": "We've just kicked off fielding for {project_name}! We're currently sitting at {overall_filled} of {overall_target} completes ({overall_pct}%).\n\nInitial snapshot of open quotas:\n{open_quotas_list}\n\nWe'll be keeping a close eye on the early pacing and will keep you posted as we gather momentum.",
+            "sign_off": "Best,\n{sender_name}"
+        }
+    ],
+    "closing": [
+        {
+            "id": "closing_1",
+            "greeting": "Hi {client_name},",
+            "body": "Great news — we are in the home stretch for {project_name}! We're at {overall_filled} out of {overall_target} completes ({overall_pct}%).\n\nHere are the very last remaining quotas to fill:\n{open_quotas_list}\n\nWe are actively pushing to close these final segments out. I'll let you know as soon as we cross the finish line.",
+            "sign_off": "Thanks,\n{sender_name}"
+        }
+    ],
+    "detailed": [
+        {
+            "id": "detailed_1",
+            "greeting": "Hi {client_name},",
+            "body": "Here's a fielding update covering {date_from} through {date_to}.\n\nOverall Progress: {overall_filled}/{overall_target} ({overall_pct}%) — we've added {completes_gained} completes during this period.\n\n{closed_quotas_section}\n\nOpen Quotas — Progress Since Last Update:\n{detailed_quotas_list}\n\n{eta_section}\n\n{lagging_section}\n\nPlease reach out if you have any questions.",
+            "sign_off": "Thanks,\n{sender_name}"
+        },
+        {
+            "id": "detailed_2",
+            "greeting": "Hey {client_name},",
+            "body": "Wanted to give you a thorough update on our progress here since my last update on {date_from}.\n\nThe big picture: We're at {overall_pct}% ({overall_filled}/{overall_target}), picking up {completes_gained} new completes since the last check-in.\n\n{closed_quotas_section}\n\nHere's the breakdown on remaining quotas:\n{detailed_quotas_list}\n\n{eta_section}\n\n{lagging_section}\n\nLet me know if any questions come up — always happy to provide more detail!",
+            "sign_off": "Best,\n{sender_name}"
+        },
+        {
+            "id": "detailed_3",
+            "greeting": "Hi {client_name},",
+            "body": "Reaching out with an update on our progress!\n\nWhere we stand: {overall_filled} of {overall_target} completes are in ({overall_pct}%), with {completes_gained} added since the last update.\n\n{closed_quotas_section}\n\nCurrent open quotas and recent progress:\n{detailed_quotas_list}\n\n{eta_section}\n\n{lagging_section}\n\nFeel free to reach out if you want to talk through any of this!",
+            "sign_off": "Talk soon,\n{sender_name}"
+        },
+        {
+            "id": "detailed_4",
+            "greeting": "Hey {client_name},",
+            "body": "Hope you're having a great week! Here's a deeper dive into our progress as of today.\n\nOverall: We're sitting at {overall_pct}% complete ({overall_filled}/{overall_target}). That's {completes_gained} new completes since our last update.\n\n{closed_quotas_section}\n\nOpen quota details:\n{detailed_quotas_list}\n\n{eta_section}\n\n{lagging_section}\n\nAs always, don't hesitate to reach out if anything needs a closer look.",
+            "sign_off": "Cheers,\n{sender_name}"
+        },
+        {
+            "id": "detailed_5",
+            "greeting": "Hi {client_name},",
+            "body": "Just wanted to send along a report on our progress since my last update.\n\nSummary: {overall_filled}/{overall_target} total completes ({overall_pct}%). We brought in {completes_gained} since the last update.\n\n{closed_quotas_section}\n\nQuota-by-quota view:\n{detailed_quotas_list}\n\n{eta_section}\n\n{lagging_section}\n\nWe're keeping a close eye on everything and will flag anything that needs attention. Let me know if you have any questions!",
+            "sign_off": "Thanks!\n{sender_name}"
+        }
+    ],
+    "proactive_advice_rules": [
+        {
+            "rule_id": "at_risk",
+            "status": "At Risk",
+            "condition": "below 50% of minimum AND deadline < 5 days away",
+            "message": "At Risk: We suggest maybe increasing incentives."
+        },
+        {
+            "rule_id": "target_achieved",
+            "status": "Target Achieved",
+            "condition": "hit the target",
+            "message": "Target Achieved: Do you want to pause the survey to save budget?"
+        },
+        {
+            "rule_id": "monitoring",
+            "status": "Monitoring",
+            "condition": "hit the minimum but not the target AND deadline < 5 days away",
+            "message": "Monitoring: We're on track to hit the minimum but might miss the target."
+        }
+    ],
+    "_template_variables_reference": {
+        "common": {
+            "{client_name}": "Recipient name (editable in UI)",
+            "{sender_name}": "Sender name (editable in UI)",
+            "{project_name}": "Opportunity name from config",
+            "{overall_filled}": "Current overall count",
+            "{overall_target}": "Overall target count",
+            "{overall_pct}": "Overall percentage complete"
+        },
+        "brief_only": {
+            "{open_quotas_list}": "Bulleted list: '- Quota Name — X / Y' for each open quota"
+        },
+        "detailed_only": {
+            "{date_from}": "Start date selected by user",
+            "{date_to}": "End date (today)",
+            "{completes_gained}": "Number of completes added during the period",
+            "{closed_quotas_section}": "Section listing quotas that closed during the period, or omitted if none",
+            "{detailed_quotas_list}": "Bulleted list with delta: '- Quota Name — X / Y (+Z since last update)'",
+            "{eta_section}": "Estimated days remaining per quota based on velocity",
+            "{lagging_section}": "Section calling out significantly lagging quotas, or omitted if none"
+        }
+    }
+}

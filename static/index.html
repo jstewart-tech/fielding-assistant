@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fielding Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>Fielding Dashboard</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">Dashboard</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="settings-btn">Settings</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar glass-panel">
+                <div class="header-left">
+                    <h1>Mission Control</h1>
+                    <p>Live Survey Monitoring & Intelligence</p>
+                </div>
+                <div class="header-right" style="display: flex; gap: 16px; align-items: center;">
+                    <button id="btn-refresh" class="btn-primary">Sync Data</button>
+                    <div class="status-indicator">
+                        <span class="dot pulse"></span>
+                        <span class="status-text">System Active</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Status Summary Panel -->
+            <div id="status-summary" class="status-summary-panel glass-panel">
+                <div class="briefing-header">
+                    <div class="briefing-title">
+                        <span class="briefing-icon">📊</span>
+                        <h3>Project Status Summary</h3>
+                    </div>
+                    <button id="btn-refresh-summary" class="btn-secondary"
+                        style="padding: 6px 14px; font-size: 0.75rem;">Refresh</button>
+                </div>
+                <div id="summary-content" class="briefing-body">
+                    <p class="summary-placeholder">Click "Refresh" to generate your project status summary...</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" id="dashboard-grid">
+                <!-- Project Cards will be injected here by app.js -->
+                <div class="loading-state">
+                    Loading telemetry data...
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="width: 700px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 id="modal-project-name">Project Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-actions" style="margin-bottom: 24px;">
+                <button id="btn-toggle-active" class="btn-secondary">Mark Inactive</button>
+            </div>
+            <div id="modal-quotas-list" class="quotas-list">
+                <!-- Full quotas list rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="width: 800px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2>Project Management</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="add-project-form" style="margin-bottom: 32px;">
+                <h3>Add New Project</h3>
+                <form id="form-add-project" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <input type="text" id="add-opp" placeholder="Opportunity Name" required class="input-field">
+                    <input type="text" id="add-survey" placeholder="Survey ID" required class="input-field">
+                    <input type="text" id="add-datacenter" placeholder="Data Center ID (e.g. co1)" required
+                        class="input-field">
+                    <input type="text" id="add-token" placeholder="Qualtrics API Token" required class="input-field">
+                    <input type="date" id="add-target-date" class="input-field" title="Target End Date (Optional)">
+                    <div></div> <!-- Spacer to keep grid balanced if needed -->
+                    <button type="submit" class="btn-primary" style="grid-column: span 2;">Add Project</button>
+                </form>
+            </div>
+            <div class="projects-list-container">
+                <div class="settings-section">
+                    <!-- Active Projects -->
+                    <h3 style="margin-bottom: 10px; color: var(--text-primary);">Active Projects</h3>
+                    <div class="table-container" style="margin-bottom: 30px;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Opportunity</th>
+                                    <th>Survey ID</th>
+                                    <th>Target Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="settings-projects-active">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Inactive Projects -->
+                    <details>
+                        <summary
+                            style="font-weight: 500; cursor: pointer; color: var(--text-secondary); margin-bottom: 15px; font-size: 1.2rem;">
+                            Inactive Projects
+                        </summary>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Opportunity</th>
+                                        <th>Survey ID</th>
+                                        <th>Inactive Since</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="settings-projects-inactive">
+                                    <!-- Filled by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vendor Email Modal -->
+    <div id="vendor-email-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="width: 700px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2>Generate Vendor Email</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="vendor-email-step-1" class="vendor-step">
+                <p style="margin-bottom: 16px; color: var(--text-secondary);">Choose a template to generate an email for
+                    your panel vendor:</p>
+                <div style="display: flex; gap: 16px;">
+                    <button id="btn-vendor-base" class="btn-primary" style="flex: 1;">📋 Base Template</button>
+                    <button id="btn-vendor-custom" class="btn-secondary" style="flex: 1;">✏️ Custom Template</button>
+                </div>
+            </div>
+            <div id="vendor-email-step-custom" class="vendor-step hidden">
+                <p style="margin-bottom: 12px; color: var(--text-secondary);">Select quotas to focus on:</p>
+                <div id="vendor-quota-checkboxes" class="quota-checkbox-list"></div>
+                <button id="btn-vendor-generate-custom" class="btn-primary"
+                    style="margin-top: 16px; width: 100%;">Generate Email</button>
+            </div>
+            <div id="vendor-email-result" class="vendor-step hidden">
+                <textarea id="vendor-email-text" class="email-textarea" rows="12" readonly></textarea>
+                <div style="display: flex; gap: 12px; margin-top: 12px;">
+                    <button id="btn-copy-email" class="btn-primary" style="flex: 1;">📋 Copy to Clipboard</button>
+                    <button id="btn-vendor-back" class="btn-secondary" style="flex: 1;">← Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Update Modal -->
+    <div id="client-update-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="width: 700px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2>Generate Client Update</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div id="client-update-step-1" class="vendor-step">
+                <div style="margin-bottom: 20px;">
+                    <label for="client-update-since-date"
+                        style="display: block; margin-bottom: 8px; color: var(--text-primary);">Updates since
+                        date:</label>
+                    <input type="date" id="client-update-since-date" class="input-field"
+                        style="width: 100%; max-width: 250px;">
+                </div>
+
+                <p style="margin-bottom: 16px; color: var(--text-secondary);">Choose update detail level:</p>
+                <div style="display: flex; gap: 16px;">
+                    <button id="btn-client-brief" class="btn-secondary" style="flex: 1;">📝 Brief Update</button>
+                    <button id="btn-client-detailed" class="btn-primary" style="flex: 1;">📊 Detailed Report</button>
+                </div>
+            </div>
+
+            <div id="client-update-result" class="vendor-step hidden">
+                <textarea id="client-update-text" class="email-textarea" rows="14" readonly></textarea>
+                <div style="display: flex; gap: 12px; margin-top: 12px;">
+                    <button id="btn-copy-client-update" class="btn-primary" style="flex: 1;">📋 Copy to
+                        Clipboard</button>
+                    <button id="btn-client-back" class="btn-secondary" style="flex: 1;">← Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden glass-panel">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

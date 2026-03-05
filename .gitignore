@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+quota_state.db
+.DS_Store
+nohup.out
